@@ -5,7 +5,7 @@
  * only ever links out to this URL.
  *
  * Resolution order: NEXT_PUBLIC_DESIGNLENS_URL, then the deployed product URL
- * below, then localhost during development. A production build therefore always
+ * below, then localhost if the deployed URL is ever cleared. A production build therefore always
  * renders a working link without extra hosting configuration, while an invalid
  * explicit value is still refused rather than linked.
  */
@@ -56,20 +56,22 @@ export function getDesignLensLink(): DesignLensLink {
     return { url: null, source: "invalid", host: null, configured: false };
   }
 
-  if (process.env.NODE_ENV !== "production") {
-    return {
-      url: DESIGNLENS_DEV_FALLBACK,
-      source: "dev-fallback",
-      host: new URL(DESIGNLENS_DEV_FALLBACK).hostname,
-      configured: true
-    };
-  }
-
+  // The deployed product wins over a local guess: a local build should still
+  // link to the live app unless NEXT_PUBLIC_DESIGNLENS_URL points somewhere else.
   if (DESIGNLENS_PROD_FALLBACK) {
     return {
       url: DESIGNLENS_PROD_FALLBACK,
       source: "prod-fallback",
       host: new URL(DESIGNLENS_PROD_FALLBACK).hostname,
+      configured: true
+    };
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    return {
+      url: DESIGNLENS_DEV_FALLBACK,
+      source: "dev-fallback",
+      host: new URL(DESIGNLENS_DEV_FALLBACK).hostname,
       configured: true
     };
   }

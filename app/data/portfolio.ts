@@ -80,6 +80,21 @@ export const site = {
 
 export const projects: Project[] = [
   {
+    slug: "velora-bank",
+    title: "Velora Bank",
+    context: "Mobile banking concept",
+    description:
+      "A banking experience built around the everyday jobs people actually open the app for: sending money, controlling a card, and understanding spending.",
+    role: "Product Designer",
+    year: "2026",
+    tags: ["Mobile", "Banking", "UX/UI", "Case Study"],
+    overview:
+      "An end-to-end UX/UI concept for a mobile banking product, documented with 23 screens across welcome, payments, cards, insight and account protection.",
+    projectType: "portfolio-case-study",
+    caseStudyUrl: "/work/velora-bank",
+    image: "/velora/cover.jpg"
+  },
+  {
     slug: "kiosk-uiux-case-study",
     title: "kiosk UI/UX case study",
     context: "Behance project",
