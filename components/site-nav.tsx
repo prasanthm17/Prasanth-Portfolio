@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BriefcaseBusiness, Clock3, ExternalLink, Gauge, House, Mail, Menu, UserRound, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Clock3, ExternalLink, Gauge, House, Mail, Menu, Sparkles, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getDesignLensLink } from "@/lib/designlens";
+
+const featuredCaseStudy = { href: "/work/velora-bank", label: "Velora Bank" };
 
 const links = [
   { href: "home", label: "Home", icon: House },
@@ -81,17 +83,17 @@ export function SiteNav() {
             PM
           </span>
           <span className="hidden flex-col leading-none sm:flex">
-            <span className="text-sm font-semibold tracking-[0.28em]">PRASANTH M</span>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-muted">AI UX / PRODUCT DESIGN</span>
+            <span className="whitespace-nowrap text-sm font-semibold tracking-[0.28em]">PRASANTH M</span>
+            <span className="whitespace-nowrap text-[11px] uppercase tracking-[0.2em] text-muted">AI UX / PRODUCT DESIGN</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-2 lg:flex">
+        <nav className="hidden items-center gap-1.5 lg:flex xl:gap-2">
           {links.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={`#${href}`}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition",
+                "inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm transition xl:px-4",
                 active === href ? "border-text bg-text text-bg" : "border-border bg-surface text-muted hover:-translate-y-0.5 hover:border-text/20 hover:text-text"
               )}
             >
@@ -99,13 +101,23 @@ export function SiteNav() {
               {label}
             </Link>
           ))}
+          <Link
+            href={featuredCaseStudy.href}
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-transparent bg-accent px-3.5 py-2 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg xl:px-4"
+          >
+            <Sparkles size={14} aria-hidden="true" />
+            {featuredCaseStudy.label}
+            <span className="hidden rounded-full bg-white px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-accent xl:inline">
+              New
+            </span>
+          </Link>
           {auditLink.url ? (
             <a
               href={auditLink.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open the DesignLens UX Audit Lab in a new tab"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-accentSoft px-4 py-2 text-sm font-medium text-accent transition hover:-translate-y-0.5 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-border bg-accentSoft px-4 py-2 text-sm font-medium text-accent transition hover:-translate-y-0.5 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg xl:inline-flex"
             >
               <Gauge size={14} aria-hidden="true" />
               UX Audit Lab
@@ -134,6 +146,18 @@ export function SiteNav() {
               {label}
             </Link>
           ))}
+          <Link
+            href={featuredCaseStudy.href}
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center gap-3 rounded-2xl border border-transparent bg-accent px-4 py-4 text-xl font-semibold tracking-[-0.04em] text-white"
+          >
+            <Sparkles size={18} aria-hidden="true" />
+            {featuredCaseStudy.label}
+            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
+              New
+            </span>
+            <ArrowUpRight size={16} className="ml-auto" aria-hidden="true" />
+          </Link>
           {auditLink.url ? (
             <a
               href={auditLink.url}
