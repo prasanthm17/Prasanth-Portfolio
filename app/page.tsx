@@ -149,8 +149,8 @@ function SelectedWorkSection() {
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Selected Work"
-            title="Selected Behance work."
-            description="A tighter set of public projects with the strongest recruiter signal."
+            title="Selected work."
+            description="Product concepts and public case studies — the strongest signal first."
           />
           <Link href={site.behance} className="inline-flex items-center gap-2 py-1.5 text-sm font-medium text-accent transition hover:translate-x-1">
             More on Behance <ArrowUpRight size={16} />

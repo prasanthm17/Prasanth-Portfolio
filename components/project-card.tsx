@@ -56,6 +56,15 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   const Icon = getProjectIcon(project);
   const link = resolveProjectLink(project);
   const isBehance = project.projectType === "behance";
+  // Caption follows what the image actually is: a Behance thumbnail, a design
+  // concept, or a capture of a running product.
+  const isConcept = project.projectType === "portfolio-case-study";
+  const previewLabel = isBehance ? "Behance visual" : isConcept ? "Concept screens" : "Product preview";
+  const previewNote = isBehance
+    ? "Public project thumbnail from Behance."
+    : isConcept
+      ? "Selected screens from the documented concept."
+      : "Interface captured from the live product.";
 
   const className = cn(
     "group flex h-full min-h-[34rem] flex-col overflow-hidden rounded-[2rem] border border-border bg-surface transition duration-500 hover:-translate-y-1 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
@@ -95,7 +104,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
       <div className={cn("relative h-[18rem] overflow-hidden border-t border-border md:h-full md:border-l md:border-t-0", featured && "md:h-full")}>
         <Image
           src={project.image}
-          alt={isBehance ? `${project.title} thumbnail from Behance` : `${project.title} product interface`}
+          alt={isBehance ? `${project.title} thumbnail from Behance` : isConcept ? `${project.title} concept screens` : `${project.title} product interface`}
           fill
           className="object-cover transition duration-700 group-hover:scale-[1.03]"
           sizes="(min-width: 1024px) 40vw, 100vw"
@@ -103,10 +112,8 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.02),rgba(15,23,42,0.42))]" />
         <div className="absolute inset-0 flex items-end p-6 md:p-8">
           <div className="max-w-xs rounded-3xl border border-white/20 bg-white/75 p-4 backdrop-blur-sm">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-muted">{isBehance ? "Behance visual" : "Product preview"}</p>
-            <p className="mt-3 text-sm leading-6 text-text">
-              {isBehance ? "Public project thumbnail from Behance." : "Interface captured from the live product."}
-            </p>
+            <p className="text-[11px] uppercase tracking-[0.24em] text-muted">{previewLabel}</p>
+            <p className="mt-3 text-sm leading-6 text-text">{previewNote}</p>
           </div>
         </div>
       </div>

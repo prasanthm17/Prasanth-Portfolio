@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/"
     },
-    sitemap: "https://prasanthm.vercel.app/sitemap.xml"
+    sitemap: "https://prasanth-marimuthu.vercel.app/sitemap.xml"
   };
 }

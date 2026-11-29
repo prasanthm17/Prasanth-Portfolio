@@ -61,7 +61,7 @@ export const site = {
   location: "Chennai, India",
   email: "premprasanth683@gmail.com",
   phone: "+91 7338936273",
-  resume: "https://drive.google.com/file/d/1C0jT9-b7YFaKO64xqp_gjgWS9H9T4ULr/view?usp=drive_link",
+  resume: "https://drive.google.com/file/d/1xvBPakQSzMqYiCdGQ_RfB0pg5g3p07Fr/view?usp=sharing",
   currentRole: "Currently designing at FE Fundinfo",
   supportingStatement:
     "AI UX Designer, Product Designer and UX Engineer focused on enterprise SaaS, AI-powered experiences, Agentic UI and scalable design systems.",
@@ -74,11 +74,26 @@ export const site = {
   philosophyTitle: "Good UX hides complexity without hiding capability.",
   philosophyBody:
     "I believe the best interfaces make complex systems feel understandable, predictable and human.",
-  linkedin: "https://www.linkedin.com/in/replace-with-resume-url",
+  linkedin: "https://www.linkedin.com/in/prasanth-m-5a442723b/",
   behance: "https://www.behance.net/prasanthm11"
 };
 
 export const projects: Project[] = [
+  {
+    slug: "velora-bank",
+    title: "Velora Bank",
+    context: "Mobile banking concept",
+    description:
+      "A banking experience built around the everyday jobs people actually open the app for: sending money, controlling a card, and understanding spending.",
+    role: "Product Designer",
+    year: "2026",
+    tags: ["Mobile", "Banking", "UX/UI", "Case Study"],
+    overview:
+      "An end-to-end UX/UI concept for a mobile banking product, documented with 23 screens across welcome, payments, cards, insight and account protection.",
+    projectType: "portfolio-case-study",
+    caseStudyUrl: "/work/velora-bank",
+    image: "/velora/cover.jpg"
+  },
   {
     slug: "kiosk-uiux-case-study",
     title: "kiosk UI/UX case study",
