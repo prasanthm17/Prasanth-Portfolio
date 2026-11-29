@@ -61,7 +61,7 @@ export const site = {
   location: "Chennai, India",
   email: "premprasanth683@gmail.com",
   phone: "+91 7338936273",
-  resume: "https://drive.google.com/file/d/1C0jT9-b7YFaKO64xqp_gjgWS9H9T4ULr/view?usp=drive_link",
+  resume: "https://drive.google.com/file/d/1xvBPakQSzMqYiCdGQ_RfB0pg5g3p07Fr/view?usp=sharing",
   currentRole: "Currently designing at FE Fundinfo",
   supportingStatement:
     "AI UX Designer, Product Designer and UX Engineer focused on enterprise SaaS, AI-powered experiences, Agentic UI and scalable design systems.",
@@ -74,7 +74,7 @@ export const site = {
   philosophyTitle: "Good UX hides complexity without hiding capability.",
   philosophyBody:
     "I believe the best interfaces make complex systems feel understandable, predictable and human.",
-  linkedin: "https://www.linkedin.com/in/replace-with-resume-url",
+  linkedin: "https://www.linkedin.com/in/prasanth-m-5a442723b/",
   behance: "https://www.behance.net/prasanthm11"
 };
 

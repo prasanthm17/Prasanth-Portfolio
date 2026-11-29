@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Prasanth M — AI UX Designer | Product Designer | UX Engineer",
   description:
     "Prasanth M is an AI UX Designer, Product Designer and UX Engineer specializing in enterprise SaaS, Agentic UI, AI-powered experiences and scalable design systems.",
-  metadataBase: new URL("https://prasanthm.vercel.app"),
+  metadataBase: new URL("https://prasanth-marimuthu.vercel.app"),
   openGraph: {
     title: "Prasanth M — AI UX Designer | Product Designer | UX Engineer",
     description:
